@@ -1,0 +1,458 @@
+/* style.css */
+
+/* Pengaturan Dasar & Transisi Global */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+a, button, .btn-jelajah, .main-header, .waterfall-card {
+    transition: all 0.3s ease; 
+}
+
+/* -------------------- HOME SECTION (INDEX.HTML) -------------------- */
+.hero-section {
+    background: url('images/air-terjun-madakaripura\(jatim\).png') no-repeat center center/cover; /* GANTI PATH GAMBAR */
+    height: 100vh; 
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55); 
+    z-index: -1;
+}
+
+/* Hero Content & Animasi */
+.hero-content {
+    margin-left: 8%; 
+    max-width: 550px;
+    z-index: 10;
+    opacity: 0; 
+    transform: translateY(20px); 
+    transition: opacity 1s ease-out, transform 1s ease-out; 
+}
+.hero-content.loaded {
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+.hero-content h1 {
+    font-size: 3.5em; 
+    font-weight: 700; 
+    margin-bottom: 10px;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+.hero-content p {
+    font-size: 1.1em;
+    font-weight: 400;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+/* Tombol CTA "Jelajah" */
+.btn-jelajah {
+    background-color: #ff9933; 
+    color: white;
+    padding: 14px 40px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.1em;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(255, 153, 51, 0.4);
+}
+.btn-jelajah:hover {
+    background-color: #e68a2e; 
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 5px rgba(255, 153, 51, 0.6); 
+}
+
+/* -------------------- NAVBAR (UMUM & GLASSMORPHISM) -------------------- */
+.main-header {
+    position: absolute; 
+    width: 100%;
+    z-index: 20; 
+    padding: 20px 0; 
+    
+    /* EFEK GLASSMORPHISM (NAVBAR DEFAULT) */
+    background-color: rgba(0, 0, 0, 0.1); 
+    backdrop-filter: blur(5px); 
+    -webkit-backdrop-filter: blur(5px); 
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%; 
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
+
+.search-box input {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    width: 350px; 
+    background-color: rgba(255, 255, 255, 0.85); 
+    color: #333;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+.search-box input::placeholder {
+    color: #888;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+.nav-links li {
+    margin-left: 35px;
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ff9933; 
+}
+
+/* Gaya Navbar Saat Digulir (Animated Scroll + Glassmorphism) */
+.main-header.scrolled {
+    position: fixed; 
+    top: 0;
+    background-color: rgba(26, 26, 26, 0.7); 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    padding: 15px 0; 
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Gaya Navbar untuk Halaman Konten (CATEGORIES, CONTACT, FAVORITE) */
+.main-header.fixed-header {
+    position: static; 
+    background-color: #1a1a1a; 
+    border-bottom: 1px solid #333;
+    padding: 15px 0; 
+    backdrop-filter: none; 
+    -webkit-backdrop-filter: none; 
+}
+.main-header.fixed-header .navbar {
+    padding: 0 8%;
+}
+.main-header.fixed-header .nav-links a {
+    color: #fff;
+}
+.main-header.fixed-header .search-box input {
+    background-color: rgba(255, 255, 255, 0.1); 
+    border: 1px solid #444;
+    color: #fff;
+}
+.main-header.fixed-header .search-box input::placeholder {
+    color: #bbb;
+}
+
+/* -------------------- KONTEN UMUM (CATEGORIES & FAVORITE) -------------------- */
+.categories-main {
+    padding: 30px 8% 50px 8%; 
+    color: #333; 
+    min-height: 100vh;
+}
+
+.categories-main h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+}
+
+.categories-main .subtitle {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* Pengaturan Grid */
+.waterfall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+}
+
+/* --- Gaya Kartu (Waterfall Card) --- */
+.waterfall-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.waterfall-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-image {
+    position: relative;
+    height: 200px; 
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+/* Tag Lokasi (Categories) */
+.location-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(255, 153, 51, 0.9); 
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.card-content {
+    padding: 15px 20px;
+}
+
+.card-content h3 {
+    font-size: 1.4em;
+    color: #1a1a1a;
+    margin: 0 0 5px 0;
+}
+
+.card-content .description {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+    height: 3em; 
+    overflow: hidden;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.card-footer .rating {
+    color: #ff9933; 
+    font-weight: 700;
+}
+
+.card-footer .card-btn {
+    text-decoration: none;
+    background-color: #2c3e50; 
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.card-footer .card-btn:hover {
+    background-color: #34495e;
+}
+
+
+
+/* -------------------- FAVORITE PAGE STYLES -------------------- */
+.favorite-body {
+    background-color: #fcf9f5; /* Warna krem muda */
+}
+
+.favorite-main {
+    background-color: transparent;
+}
+
+.favorite-title {
+    font-size: 3em;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    margin-top: 0;
+    text-transform: uppercase;
+}
+
+/* Override Card untuk Favorite Design */
+.favorite-main .waterfall-card {
+    border-radius: 20px; 
+}
+.favorite-main .card-image {
+    height: 250px; 
+}
+.favorite-main .card-image img {
+    border-radius: 20px 20px 0 0; 
+}
+
+.favorite-main .card-content .description {
+    height: auto; 
+    overflow: visible;
+}
+
+/* Footer Kartu Favorit (Hati dan Detail) */
+.favorite-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: none; 
+    padding-top: 10px;
+}
+.favorite-card-footer .detail-link {
+    font-size: 0.9em;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+}
+.favorite-icon {
+    font-size: 2em;
+    color: #e74c3c; 
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.favorite-icon:hover {
+    transform: scale(1.1);
+}
+
+/* -------------------- CONTACT PAGE STYLES -------------------- */
+.contact-body {
+    background-color: #fcf9f5; /* Warna krem muda */
+}
+.contact-main {
+    padding: 30px 8% 50px 8%; 
+    color: #333; 
+    min-height: 100vh;
+}
+
+.main-title {
+    font-size: 3em;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    margin-top: 0;
+}
+
+.contact-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.contact-image-col {
+    flex-basis: 40%;
+}
+.contact-image-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+.contact-image-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.contact-form-col {
+    flex-basis: 60%;
+    color: #1a1a1a;
+}
+.form-heading {
+    font-size: 2em;
+    margin: 0 0 20px 0;
+}
+
+.contact-info p {
+    font-size: 1.1em;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+}
+.contact-info a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+.contact-info a:hover {
+    color: #ff9933;
+}
+.contact-icon {
+    font-size: 1.2em;
+    color: #ff9933;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Formulir */
+.contact-form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif;
+    background-color: #f2f2f2; 
+    color: #333;
+}
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+.form-row input {
+    flex: 1;
+}
+
+/* Tombol Submit */
+.submit-btn {
+    background-color: #ff9933;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.submit-btn:hover {
+    background-color: #e68a2e;
+}

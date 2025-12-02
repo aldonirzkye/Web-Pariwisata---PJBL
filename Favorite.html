@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite - Air Terjun Favoritku</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="favorite-body">
+
+    <header class="main-header fixed-header"> 
+        <nav class="navbar">
+            <div class="logo">INDONESIAN WATERFALLS</div>
+            
+            <div class="search-box">
+                <input type="text" id="search-input-favorite" placeholder="Cari di daftar favoritmu"> 
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li> 
+                <li><a href="favorite.html" class="active">Favorite</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="categories-main favorite-main">
+        <h2 class="favorite-title">FAVORITES</h2>
+        <p class="subtitle">Koleksi pribadi air terjun terindah di Indonesia yang sudah kamu simpan.</p>
+
+        <div class="waterfall-grid">
+            
+            <div class="waterfall-card">
+                <div class="card-image">
+                    <img src="assets/banyumala.jpg" alt="Air Terjun Banyumala"> 
+                </div>
+                <div class="card-content">
+                    <h3>Banyumala</h3>
+                    <p class="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <div class="favorite-card-footer">
+                        <a href="detail-banyumala.html" class="detail-link">Detail</a>
+                        <span class="favorite-icon">❤️</span> 
+                    </div>
+                </div>
+            </div>
+            
+            <div class="waterfall-card">
+                <div class="card-image">
+                    <img src="assets/banyumala2.jpg" alt="Air Terjun Banyumala"> 
+                </div>
+                <div class="card-content">
+                    <h3>Banyumala (2)</h3>
+                    <p class="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <div class="favorite-card-footer">
+                        <a href="detail-banyumala2.html" class="detail-link">Detail</a>
+                        <span class="favorite-icon">❤️</span> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-favorite" style="grid-column: 1 / -1; text-align: center; color: #666; padding: 50px; border: 1px dashed #ccc; border-radius: 10px; background-color: #fff;">
+                Daftar favoritmu masih kosong. Jelajahi Categories dan tambahkan air terjun!
+            </div>
+            
+        </div>
+    </main>
+
+    <script src="script.js"></script> 
+</body>
+</html>
